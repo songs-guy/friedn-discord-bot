@@ -1,0 +1,19 @@
+# Use the official Python 3.11 slim image
+FROM python:3.11-slim
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the requirements file and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the rest of your bot code
+COPY . .
+
+# Hugging Face Spaces expects the web server on port 7860
+ENV PORT=7860
+EXPOSE 7860
+
+# Run the bot
+CMD ["python", "main.py"]
